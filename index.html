@@ -1,125 +1,125 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#05070d">
-  <title>NEON FIRE — каталог</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NEON FIRE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="NEON FIRE — главная">
-        <span class="brand-mark">NF</span>
-        <span>
-          <strong>NEON FIRE</strong>
-          <small>КАТАЛОГ ПИРОТЕХНИКИ</small>
-        </span>
-      </a>
-      <button class="icon-button" id="profileShortcut" aria-label="Профиль">●</button>
-    </header>
+<div class="app">
 
-    <main>
-      <section class="hero">
-        <div class="hero-copy">
-          <span class="eyebrow">КАТАЛОГ ПИРОТЕХНИКИ</span>
-          <h1>ЯРКИЕ<br><em>МОМЕНТЫ</em></h1>
-          <p>Информационный каталог продукции и праздничных эффектов.</p>
-          <button class="primary-button" data-scroll="catalog">
-            СМОТРЕТЬ КАТАЛОГ <span>↘</span>
-          </button>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orb"></div>
-          <div class="spark s1">✦</div>
-          <div class="spark s2">✧</div>
-          <div class="spark s3">✦</div>
-        </div>
-      </section>
+  <!-- ВКЛАДКА: КАТАЛОГ -->
+  <div class="tab active" id="tab-catalog">
+    <h1 class="tab-title">Каталог</h1>
 
-      <section class="section" id="catalog">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">NEON FIRE / 01</span>
-            <h2>Каталог</h2>
-          </div>
-          <span class="count">КОЛЛЕКЦИЯ</span>
-        </div>
+    <div class="banner">
+      <div class="banner-text">
+        <div class="banner-label">NEON FIRE</div>
+        <div class="banner-title">ПРАЗДНИК<br>НАЧИНАЕТСЯ<br>ЗДЕСЬ</div>
+        <div class="banner-sub">Пиротехника и яркие эмоции</div>
+      </div>
+      <div class="banner-emoji">🎆</div>
+    </div>
 
-        <label class="search-wrap">
-          <span>⌕</span>
-          <input id="searchInput" type="search"
-                 placeholder="Поиск по каталогу" autocomplete="off">
-        </label>
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Поиск товаров...">
+    </div>
 
-        <div class="chips" id="categoryChips">
-          <button class="chip active" data-category="Все">Все</button>
-          <button class="chip" data-category="Фейерверки">Фейерверки</button>
-          <button class="chip" data-category="Петарды">Петарды</button>
-          <button class="chip" data-category="Бенгальские огни">Бенгальские огни</button>
-          <button class="chip" data-category="Хлопушки">Хлопушки</button>
-        </div>
+    <div class="categories" id="categories">
+      <button class="cat-btn active" data-cat="Все">Все</button>
+      <button class="cat-btn" data-cat="Фейерверки">Фейерверки</button>
+      <button class="cat-btn" data-cat="Петарды">Петарды</button>
+      <button class="cat-btn" data-cat="Бенгальские огни">Бенгальские огни</button>
+      <button class="cat-btn" data-cat="Хлопушки">Хлопушки</button>
+    </div>
 
-        <div class="product-grid" id="productGrid" aria-live="polite"></div>
-        <p class="catalog-note">
-          Демонстрационные карточки. Перед публикацией заполните каталог
-          проверенными описаниями и изображениями.
-        </p>
-      </section>
-
-      <section class="info-panel" id="information">
-        <span class="eyebrow">NEON FIRE / 02</span>
-        <h2>Информация</h2>
-        <p>
-          Здесь размещаются сведения о продукции, правилах безопасного
-          обращения и применимых ограничениях.
-        </p>
-        <div class="info-row">
-          <span>Формат</span>
-          <strong>Информационный каталог</strong>
-        </div>
-        <div class="info-row">
-          <span>Заказы и оплата</span>
-          <strong>Не предусмотрены</strong>
-        </div>
-        <div class="info-row">
-          <span>Доставка</span>
-          <strong>Не предусмотрена</strong>
-        </div>
-      </section>
-
-      <section class="profile-panel" id="profile">
-        <span class="eyebrow">NEON FIRE / 03</span>
-        <h2>Профиль</h2>
-        <div class="profile-card">
-          <div class="avatar">NF</div>
-          <div>
-            <strong id="userName">Гость Telegram</strong>
-            <small id="userHandle">Откройте приложение в Telegram</small>
-          </div>
-        </div>
-        <p class="muted">
-          Данные профиля отображаются, если Mini App открыт внутри Telegram.
-        </p>
-      </section>
-    </main>
-
-    <nav class="bottom-nav" aria-label="Основная навигация">
-      <button class="nav-item selected" data-target="catalog">
-        <span>▦</span>Каталог
-      </button>
-      <button class="nav-item" data-target="information">
-        <span>◇</span>Информация
-      </button>
-      <button class="nav-item" data-target="profile">
-        <span>○</span>Профиль
-      </button>
-    </nav>
+    <div class="products-grid" id="productsGrid"></div>
   </div>
 
-  <script src="app.js"></script>
+  <!-- ВКЛАДКА: ИЗБРАННОЕ -->
+  <div class="tab" id="tab-favorites">
+    <h1 class="tab-title">Избранное</h1>
+    <div class="empty-state">
+      <div class="empty-icon">☆</div>
+      <div class="empty-text">Здесь будут товары,<br>которые ты добавишь в избранное</div>
+    </div>
+    <div class="products-grid" id="favoritesGrid"></div>
+  </div>
+
+  <!-- ВКЛАДКА: ПРОФИЛЬ -->
+  <div class="tab" id="tab-profile">
+    <h1 class="tab-title">Профиль</h1>
+
+    <div class="profile-card">
+      <div class="profile-avatar" id="profileAvatar">NF</div>
+      <div class="profile-info">
+        <div class="profile-name" id="profileName">Гость</div>
+        <div class="profile-handle" id="profileHandle">@neonfire</div>
+      </div>
+      <div class="profile-badges">
+        <div class="badge gold">G</div>
+        <div class="badge purple">C</div>
+      </div>
+    </div>
+
+    <div class="profile-stats">
+      <div class="stat">
+        <div class="stat-circle purple">C</div>
+        <div class="stat-value">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-circle gold">G</div>
+        <div class="stat-value">0</div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="action-btn big">Пригласить друга</button>
+      <button class="action-btn big">Каталог</button>
+    </div>
+
+    <div class="action-buttons small">
+      <button class="action-btn small-btn">
+        <span class="btn-icon">📦</span>
+        <span>Избранное</span>
+      </button>
+      <button class="action-btn small-btn">
+        <span class="btn-icon">☆</span>
+        <span>Поддержка</span>
+      </button>
+    </div>
+
+    <div class="support-block">
+      <h3>Поддержка</h3>
+      <p>Связь с менеджером и ответы на вопросы в нашем боте</p>
+      <div class="support-buttons">
+        <a href="https://t.me/NeonFireShopbot" class="support-btn">Написать менеджеру</a>
+        <a href="https://t.me/NeonFireShopbot" class="support-btn">Ответы на вопросы</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- НИЖНЯЯ НАВИГАЦИЯ -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="catalog">
+      <span class="nav-icon">▦</span>
+      <span>Каталог</span>
+    </button>
+    <button class="nav-btn" data-tab="favorites">
+      <span class="nav-icon">☆</span>
+      <span>Избранное</span>
+    </button>
+    <button class="nav-btn" data-tab="profile">
+      <span class="nav-icon">○</span>
+      <span>Профиль</span>
+    </button>
+  </nav>
+
+</div>
+<script src="app.js"></script>
 </body>
 </html>
