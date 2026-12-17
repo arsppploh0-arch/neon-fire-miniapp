@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>NEON FIRE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,40 +15,56 @@
   <section class="tab active" id="tab-catalog">
     <div class="tab-title">Каталог</div>
 
-    <div class="banner">
-      <img class="banner-img" src="https://image.qwenlm.ai/public_source/db15cf0c-ad9a-45b0-98a3-6ca8a6b4c136/2aa261ac9-b678-4721-b4ac-983d853cfc1f9280.png" alt="">
-      <div class="banner-grad"></div>
-      <div class="banner-text">
-        <div class="banner-label">NEON FIRE</div>
-        <div class="banner-title">ПРАЗДНИК<br>НАЧИНАЕТСЯ<br>ЗДЕСЬ</div>
-        <div class="banner-sub">Пиротехника и яркие эмоции</div>
+    <div class="banner-slider">
+      <div class="banner-slide">
+        <img src="https://image.qwenlm.ai/public_source/db15cf0c-ad9a-45b0-98a3-6ca8a6b4c136/2aa261ac9-b678-4721-b4ac-983d853cfc1f9280.png" alt="">
+        <div class="banner-overlay">
+          <div class="banner-label">NEON FIRE</div>
+          <div class="banner-title">ПРАЗДНИК<br>НАЧИНАЕТСЯ<br>ЗДЕСЬ</div>
+          <div class="banner-sub">Пиротехника и яркие эмоции</div>
+        </div>
+      </div>
+      <div class="slider-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
       </div>
     </div>
 
-    <div class="search-bar">
-      <span class="search-icon">⌕</span>
-      <input type="text" id="searchInput" placeholder="Поиск товаров...">
-    </div>
-
-    <div class="categories" id="categories">
-      <button class="cat-btn active" data-cat="Все">Все</button>
-      <button class="cat-btn" data-cat="Фейерверки">Фейерверки</button>
-      <button class="cat-btn" data-cat="Петарды">Петарды</button>
-      <button class="cat-btn" data-cat="Бенгальские огни">Бенгальские огни</button>
-      <button class="cat-btn" data-cat="Хлопушки">Хлопушки</button>
+    <div class="categories">
+      <button class="cat-btn circle"><span class="cat-icon">⌕</span></button>
+      <button class="cat-btn active">Все</button>
+      <button class="cat-btn">Фейерверки</button>
+      <button class="cat-btn">Петарды</button>
+      <button class="cat-btn">Бенгальские огни</button>
+      <button class="cat-btn">Хлопушки</button>
     </div>
 
     <div class="products-grid" id="productsGrid"></div>
-    <p class="catalog-note">Демонстрационный каталог. Соблюдайте правила безопасности и возрастные ограничения.</p>
   </section>
 
-  <!-- ВКЛАДКА: ИЗБРАННОЕ -->
-  <section class="tab" id="tab-favorites">
-    <div class="tab-title">Избранное</div>
-    <div class="products-grid" id="favoritesGrid"></div>
-    <div class="empty-state" id="favoritesEmpty">
-      <div class="empty-icon">☆</div>
-      <div class="empty-text">Здесь появятся товары,<br>которые ты добавишь в избранное</div>
+  <!-- ВКЛАДКА: КОРЗИНА -->
+  <section class="tab" id="tab-cart">
+    <div class="tab-title">Корзина</div>
+    <div class="cart-card" id="cartCard">
+      <div class="cart-header">
+        <div class="cart-title">
+          <span class="cart-icon">🛒</span>
+          <span>Корзина</span>
+        </div>
+        <div class="cart-count" id="cartCount">0 товаров · 0 шт.</div>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty" id="cartEmpty">
+        <div class="empty-icon">🛒</div>
+        <div class="empty-text">Корзина пуста</div>
+      </div>
+      <div class="cart-footer" id="cartFooter" style="display:none;">
+        <div class="cart-total">
+          <span>Итого</span>
+          <span id="cartTotal">0 ₽</span>
+        </div>
+        <button class="cart-checkout">Оформить резерв</button>
+      </div>
     </div>
   </section>
 
@@ -59,8 +75,8 @@
     <div class="profile-card">
       <div class="profile-avatar" id="profileAvatar">NF</div>
       <div class="profile-info">
-        <div class="profile-name" id="profileName">Гость</div>
-        <div class="profile-handle" id="profileHandle">@neonfire</div>
+        <div class="profile-name" id="profileName">@neonfire</div>
+        <div class="profile-sub">Покупатель N...</div>
       </div>
       <div class="profile-badges">
         <div class="badge gold">G</div>
@@ -73,25 +89,25 @@
     <div class="profile-stats">
       <div class="stat">
         <div class="stat-circle purple">C</div>
-        <div class="stat-value" id="statFavorites">0</div>
+        <div class="stat-value">0</div>
       </div>
       <div class="stat">
         <div class="stat-circle gold">G</div>
-        <div class="stat-value" id="statViewed">0</div>
+        <div class="stat-value">0</div>
       </div>
     </div>
 
     <div class="action-buttons">
       <button class="action-btn big">Пригласить друга</button>
-      <button class="action-btn big">Каталог</button>
+      <button class="action-btn big">Инвестировать</button>
     </div>
 
     <div class="action-buttons">
-      <button class="action-btn tile" data-goto="favorites">
+      <button class="action-btn tile">
         <span class="tile-icon">📦</span>
         <span>Резервы</span>
       </button>
-      <button class="action-btn tile" data-goto="favorites">
+      <button class="action-btn tile">
         <span class="tile-icon">☆</span>
         <span>Избранное</span>
       </button>
@@ -113,9 +129,10 @@
       <span class="nav-icon">▦</span>
       <span class="nav-label">Каталог</span>
     </button>
-    <button class="nav-btn" data-tab="favorites">
-      <span class="nav-icon">☆</span>
-      <span class="nav-label">Избранное</span>
+    <button class="nav-btn" data-tab="cart">
+      <span class="nav-icon">🛒</span>
+      <span class="nav-label">Корзина</span>
+      <span class="nav-badge" id="navBadge" style="display:none;">0</span>
     </button>
     <button class="nav-btn" data-tab="profile">
       <span class="nav-icon">○</span>
