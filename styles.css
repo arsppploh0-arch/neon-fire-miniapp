@@ -91,4 +91,181 @@ body {
 .product-tag {
   position: absolute; top: 10px; left: 10px;
   background: rgba(5,7,13,.75); backdrop-filter: blur(6px);
-  border-radius: 12px; padding
+  border-radius: 12px; padding: 5px 10px; font: 700 10px Manrope; color: #c3d0e2;
+  display: flex; align-items: center; gap: 5px;
+}
+.product-tag::before { content: '●'; color: #526f9d; font-size: 8px; }
+.product-fav {
+  position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(10,15,24,.7); border: 1px solid #2a3d58; color: #a9bfdc; font-size: 17px;
+  display: grid; place-items: center; cursor: pointer; transition: transform .12s ease;
+}
+.product-fav:active { transform: scale(.85); }
+.product-fav.on { color: #ffd36b; border-color: #ffd36b; }
+.product-price {
+  position: absolute; left: 10px; bottom: 10px; background: #05070D; border-radius: 14px;
+  padding: 7px 12px; font: 800 14px Manrope; color: #fff;
+}
+.product-body { padding: 12px; }
+.product-body h3 { font-size: 15px; margin: 0 0 4px; color: #f0f3f8; }
+.product-body p { font-size: 11px; line-height: 1.45; color: #8e9aab; margin-bottom: 10px; }
+.product-add {
+  width: 100%; background: #1a2740; border: 1px solid #2a3d58; color: #c3d0e2; border-radius: 14px;
+  padding: 11px; font: 800 13px Manrope; cursor: pointer; transition: transform .12s ease;
+}
+.product-add:active { transform: scale(.94); background: #263d5e; color: #fff; }
+.catalog-note { font-size: 11px; line-height: 1.6; color: #77869b; margin-top: 16px; text-align: center; }
+
+.empty-state { text-align: center; padding: 70px 20px; color: #71839e; }
+.empty-icon { font-size: 54px; margin-bottom: 14px; color: #2a3d58; }
+.empty-text { font-size: 13px; line-height: 1.5; }
+
+.profile-card {
+  display: flex; align-items: center; gap: 12px;
+  background: #101a2a; border: 1px solid #1e304a; border-radius: 20px; padding: 16px; margin-bottom: 16px;
+}
+.profile-avatar {
+  width: 54px; height: 54px; display: grid; place-items: center; background: #263d5e;
+  border-radius: 16px; font: 700 18px Oswald; color: #d5e1f1;
+}
+.profile-info { flex: 1; }
+.profile-name { font-weight: 800; font-size: 16px; }
+.profile-handle { font-size: 12px; color: #8291a6; margin-top: 3px; }
+.profile-badges { display: flex; gap: 6px; align-items: center; }
+.badge { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 800 12px Manrope; color: #05070D; }
+.badge.gold { background: #e8b54a; }
+.badge.purple { background: #8a5cf0; }
+.badge-arrow { color: #8291a6; font-size: 14px; }
+.gear-btn { background: #1a2740; border: 1px solid #2a3d58; color: #c3d0e2; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+
+.profile-stats { display: flex; gap: 22px; margin-bottom: 18px; padding-left: 4px; }
+.stat { display: flex; align-items: center; gap: 8px; }
+.stat-circle { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 800 12px Manrope; color: #fff; }
+.stat-circle.purple { background: #8a5cf0; }
+.stat-circle.gold { background: #e8b54a; }
+.stat-value { font-weight: 800; font-size: 16px; }
+
+.action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.action-btn {
+  background: #101a2a; border: 1px solid #1e304a; border-radius: 18px; color: #fff;
+  font: 700 14px Manrope; padding: 16px; cursor: pointer; transition: transform .12s ease;
+}
+.action-btn:active { transform: scale(.95); }
+.action-btn.tile { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px; }
+.tile-icon { font-size: 24px; }
+
+.support-block { background: #0a101b; border: 1px solid #1e3048; border-radius: 20px; padding: 20px; text-align: center; }
+.support-block h3 { font-size: 17px; margin-bottom: 8px; }
+.support-block p { font-size: 12px; color: #a2adbd; margin-bottom: 16px; line-height: 1.5; }
+.support-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.support-btn {
+  display: block; background: #1a2740; border: 1px solid #2a3d58; border-radius: 18px; color: #fff;
+  font: 700 13px Manrope; padding: 15px 8px; text-decoration: none; transition: transform .12s ease;
+}
+.support-btn:active { transform: scale(.95); }
+
+/* ===== НИЖНЯЯ НАВИГАЦИЯ КАК В CAPSULA BOT ===== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, 100%);
+  height: 82px;
+  background: #0d1016;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 0 12px calc(10px + env(safe-area-inset-bottom));
+  z-index: 20;
+  border-radius: 26px 26px 0 0;
+  box-shadow: 0 -4px 30px rgba(0,0,0,.6);
+}
+
+.nav-btn {
+  background: none;
+  border: 0;
+  color: #6b7485;
+  flex: 1;
+  height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  position: relative;
+  transition: color .25s ease, transform .2s ease;
+}
+.nav-btn:active { transform: scale(.92); }
+
+.nav-icon {
+  font-size: 24px;
+  position: relative;
+  z-index: 2;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.nav-label {
+  font: 800 11px Manrope;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  position: relative;
+  z-index: 2;
+  transition: color .25s ease;
+}
+
+/* Активная кнопка — выпирает вверх */
+.nav-btn.active {
+  color: #fff;
+  transform: translateY(-14px);
+}
+
+.nav-btn.active .nav-icon {
+  font-size: 28px;
+}
+
+/* Белая дуга-арка над активной кнопкой */
+.nav-btn.active::before {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 22px;
+  border-top: 3px solid #fff;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  z-index: 1;
+}
+
+/* Белая точка под иконкой активной кнопки */
+.nav-btn.active::after {
+  content: '';
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+/* Бейдж с цифрой (для Корзины) */
+.nav-badge {
+  position: absolute;
+  top: 10px;
+  right: calc(50% - 22px);
+  background: #fff;
+  color: #0d1016;
+  font: 800 10px Manrope;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  padding: 0 5px;
+  z-index: 3;
+}
