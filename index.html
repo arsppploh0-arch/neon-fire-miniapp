@@ -12,20 +12,21 @@
 <div class="app">
 
   <!-- ВКЛАДКА: КАТАЛОГ -->
-  <div class="tab active" id="tab-catalog">
-    <h1 class="tab-title">Каталог</h1>
+  <section class="tab active" id="tab-catalog">
+    <div class="tab-title">Каталог</div>
 
     <div class="banner">
+      <img class="banner-img" src="https://image.qwenlm.ai/public_source/db15cf0c-ad9a-45b0-98a3-6ca8a6b4c136/2aa261ac9-b678-4721-b4ac-983d853cfc1f9280.png" alt="">
+      <div class="banner-grad"></div>
       <div class="banner-text">
         <div class="banner-label">NEON FIRE</div>
         <div class="banner-title">ПРАЗДНИК<br>НАЧИНАЕТСЯ<br>ЗДЕСЬ</div>
         <div class="banner-sub">Пиротехника и яркие эмоции</div>
       </div>
-      <div class="banner-emoji">🎆</div>
     </div>
 
     <div class="search-bar">
-      <span class="search-icon">🔍</span>
+      <span class="search-icon">⌕</span>
       <input type="text" id="searchInput" placeholder="Поиск товаров...">
     </div>
 
@@ -38,21 +39,22 @@
     </div>
 
     <div class="products-grid" id="productsGrid"></div>
-  </div>
+    <p class="catalog-note">Демонстрационный каталог. Соблюдайте правила безопасности и возрастные ограничения.</p>
+  </section>
 
   <!-- ВКЛАДКА: ИЗБРАННОЕ -->
-  <div class="tab" id="tab-favorites">
-    <h1 class="tab-title">Избранное</h1>
-    <div class="empty-state">
-      <div class="empty-icon">☆</div>
-      <div class="empty-text">Здесь будут товары,<br>которые ты добавишь в избранное</div>
-    </div>
+  <section class="tab" id="tab-favorites">
+    <div class="tab-title">Избранное</div>
     <div class="products-grid" id="favoritesGrid"></div>
-  </div>
+    <div class="empty-state" id="favoritesEmpty">
+      <div class="empty-icon">☆</div>
+      <div class="empty-text">Здесь появятся товары,<br>которые ты добавишь в избранное</div>
+    </div>
+  </section>
 
   <!-- ВКЛАДКА: ПРОФИЛЬ -->
-  <div class="tab" id="tab-profile">
-    <h1 class="tab-title">Профиль</h1>
+  <section class="tab" id="tab-profile">
+    <div class="tab-title">Профиль</div>
 
     <div class="profile-card">
       <div class="profile-avatar" id="profileAvatar">NF</div>
@@ -62,18 +64,20 @@
       </div>
       <div class="profile-badges">
         <div class="badge gold">G</div>
+        <div class="badge-arrow">→</div>
         <div class="badge purple">C</div>
+        <button class="gear-btn">⚙</button>
       </div>
     </div>
 
     <div class="profile-stats">
       <div class="stat">
         <div class="stat-circle purple">C</div>
-        <div class="stat-value">0</div>
+        <div class="stat-value" id="statFavorites">0</div>
       </div>
       <div class="stat">
         <div class="stat-circle gold">G</div>
-        <div class="stat-value">0</div>
+        <div class="stat-value" id="statViewed">0</div>
       </div>
     </div>
 
@@ -82,14 +86,14 @@
       <button class="action-btn big">Каталог</button>
     </div>
 
-    <div class="action-buttons small">
-      <button class="action-btn small-btn">
-        <span class="btn-icon">📦</span>
-        <span>Избранное</span>
+    <div class="action-buttons">
+      <button class="action-btn tile" data-goto="favorites">
+        <span class="tile-icon">📦</span>
+        <span>Резервы</span>
       </button>
-      <button class="action-btn small-btn">
-        <span class="btn-icon">☆</span>
-        <span>Поддержка</span>
+      <button class="action-btn tile" data-goto="favorites">
+        <span class="tile-icon">☆</span>
+        <span>Избранное</span>
       </button>
     </div>
 
@@ -101,21 +105,21 @@
         <a href="https://t.me/NeonFireShopbot" class="support-btn">Ответы на вопросы</a>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- НИЖНЯЯ НАВИГАЦИЯ -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="catalog">
       <span class="nav-icon">▦</span>
-      <span>Каталог</span>
+      <span class="nav-label">Каталог</span>
     </button>
     <button class="nav-btn" data-tab="favorites">
       <span class="nav-icon">☆</span>
-      <span>Избранное</span>
+      <span class="nav-label">Избранное</span>
     </button>
     <button class="nav-btn" data-tab="profile">
       <span class="nav-icon">○</span>
-      <span>Профиль</span>
+      <span class="nav-label">Профиль</span>
     </button>
   </nav>
 
